@@ -1,17 +1,75 @@
 package org.codedifferently;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+import java.util.Random;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+/*User Input (Scanner)
+Their name
+Their budget (double)
+A coupon code (String)
+ */
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter your name: ");
+        String name = scanner.nextLine();
+
+        System.out.println("Enter your budget amount :");
+        double budget = scanner.nextDouble();
+        scanner.nextLine();
+
+        System.out.println(" Enter a valid coupon code  (e.g, SAVE15, SAVE20, SAVE30)");
+        String code = scanner.nextLine().trim().toUpperCase();
+
+
+
+/*Randomized Data (Random)
+A visit ID (example range: 1000–9999)
+Three item prices (10- 100 ranges)
+A tax rate (5-15%), fee, or discount trigger*/
+
+
+                // Random data
+                Random random = new Random();
+                int visitID = random.nextInt(9000) + 1000;
+
+                double priceItem1 = 10 + random.nextDouble() * 90;
+                double priceItem2 = 10 + random.nextDouble() * 90;
+                double priceItem3 = 10 + random.nextDouble() * 90;
+
+                double taxRate = 5 + random.nextDouble() * 10;
+
+                // Calculations
+                double subtotal = priceItem1 + priceItem2 + priceItem3;
+                double discount = GenerateReceipt.discount(code, subtotal);
+                double tax = subtotal * (taxRate / 100);
+                double total = subtotal + tax - discount;
+
+                if (total < 0) total = 0;
+
+                double needed = 0;
+                if (budget < total) {
+                    needed = total - budget;
+                }
+
+                // Print receipt
+                GenerateReceipt.printReceipt(
+                        visitID,
+                        name,
+                        priceItem1,
+                        priceItem2,
+                        priceItem3,
+                        subtotal,
+                        taxRate,
+                        tax,
+                        discount,
+                        total,
+                        code,
+                        budget,
+                        needed
+                );
+
+                scanner.close();
+            }
         }
-    }
-}
