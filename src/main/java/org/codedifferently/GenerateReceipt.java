@@ -2,6 +2,7 @@ package org.codedifferently;
 
 import org.w3c.dom.ls.LSOutput;
 
+import java.util.Locale;
 import java.util.Scanner;
 
 public class GenerateReceipt {
@@ -42,7 +43,7 @@ Organize logic across multiple classes
         ) {
             System.out.println("\n----- RECEIPT FROM KOHL's STORE-----");
             System.out.println("ID Code : " + visitId);
-            System.out.println("Receipt Code : " + "CO-" + visitId);
+            System.out.println("Receipt Code : " + name.substring(0,2).toUpperCase(Locale.ROOT)+"-" + visitId);
             System.out.println("Customer: " + name);
             System.out.println("-------------------");
             System.out.println("Item 1: $" + round(price1));
